@@ -2,7 +2,7 @@
 
 Plan-view (bird's-eye) planner for the Eva **Eclipse Sofa** modules, drawn at real size.
 
-Open `index.html` in a browser. No build step needed to use it.
+Open `standalone.html` in a browser (`index.html` is the same page without the document wrapper, used for the Claude-hosted copy). No build step needed to use it.
 
 - 14 modules, footprints taken from Eva's per-module tech-spec drawings (`specs/`)
 - 126 product photos, one per module × fabric (`img/`, named by SKU)
