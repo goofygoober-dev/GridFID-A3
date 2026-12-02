@@ -12,3 +12,7 @@ Open `index.html` in a browser. No build step needed to use it.
 To rebuild `index.html` after editing `src/template.html`: `python3 src/build.py`
 
 Unofficial tool. Data captured from eva.com.au on 2 Dec 2026; confirm dimensions and prices with Eva before ordering.
+
+## Deploying (Railway)
+
+`Dockerfile` + `Caddyfile` serve the folder as a static site on `$PORT`. In Railway, point a service at this repo/branch with root directory `/sofa-planner`.
