@@ -12,22 +12,9 @@
   --accent:#20382F; --on-accent:#FAF8F3; --accent-hover:#62483A; --accent-soft:#E4ECE6;
   --select:#D76B35; --dim:#284B54; --ok:#3D6A5F; --warn:#B65D42; --warn-soft:#F5E2DA; --wall:#252522;
   --font-display:"DM Sans",Arial,sans-serif; --font-body:"DM Sans",Arial,sans-serif; --font-mono:"DM Sans",Arial,sans-serif;
-  --radius:2px; --spec-filter:none;
+  --radius:2px; --spec-filter:none; --magnet:#C9A178; --magnet-soft:#EBDCC6;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#13201A; --panel:#18271F; --sheet:#16241D; --ink:#F4EAD7; --muted:#B5AA97;
-  --line:#2F4238; --border:#7F8F84; --sand:#24362D;
-  --grid-minor:#1C2C24; --grid-major:#2A3D33;
-  --accent:#A9CDBF; --on-accent:#13201A; --accent-hover:#D9CEC0; --accent-soft:#23382E;
-  --select:#E8925F; --dim:#9CC3D0; --ok:#A9C79A; --warn:#E08A6E; --warn-soft:#3A2219; --wall:#D9CEC0;
-  --spec-filter:invert(1) hue-rotate(180deg); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#13201A; --panel:#18271F; --sheet:#16241D; --ink:#F4EAD7; --muted:#B5AA97;
-  --line:#2F4238; --border:#7F8F84; --sand:#24362D;
-  --grid-minor:#1C2C24; --grid-major:#2A3D33;
-  --accent:#A9CDBF; --on-accent:#13201A; --accent-hover:#D9CEC0; --accent-soft:#23382E;
-  --select:#E8925F; --dim:#9CC3D0; --ok:#A9C79A; --warn:#E08A6E; --warn-soft:#3A2219; --wall:#D9CEC0;
-  --spec-filter:invert(1) hue-rotate(180deg); color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--font-body);font-variant-numeric:tabular-nums;overflow:hidden}
 *{box-sizing:border-box}
@@ -83,7 +70,7 @@ kbd{font-family:var(--font-body);font-size:11px;font-weight:500;border:1px solid
 .readout{position:absolute;right:12px;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;font-size:12px;display:grid;grid-template-columns:auto auto;gap:2px 14px}
 .readout b{font-weight:500}
 .readout .k{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;align-self:center}
-.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
@@ -132,6 +119,19 @@ textarea{width:100%;min-height:72px;font-family:var(--font-body);font-size:12px;
 .measure{stroke:var(--warn);stroke-width:1.5}
 .measuretext{font-family:var(--font-body);fill:var(--warn);font-weight:600}
 .gridlabel{font-family:var(--font-body);fill:var(--muted)}
+.jbar{stroke:var(--magnet);stroke-width:5;stroke-linecap:round;pointer-events:none}
+.jbar.src{stroke:var(--select)}
+.jdot{fill:var(--panel);stroke:var(--magnet);stroke-width:2;pointer-events:none}
+.jdot.src{stroke:var(--select);fill:var(--select)}
+.jhit{stroke:transparent;stroke-width:26;stroke-linecap:round;cursor:pointer}
+.jhit:hover+.jbar{stroke:var(--accent)}
+.joining .piece{cursor:pointer}
+.joinbar{position:absolute;left:12px;top:12px;display:none;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--magnet);border-radius:var(--radius);padding:6px 6px 6px 12px;font-size:13px;font-weight:500;max-width:calc(100% - 300px)}
+.joinbar.show{display:flex}
+.joinbar #joinMsg{white-space:nowrap}
+.joinbar .step{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--magnet);white-space:nowrap}
+.joinbar .btn{min-height:30px;padding:3px 10px}
+@media (max-width:600px){.joinbar{left:8px;right:8px;top:8px;transform:none;max-width:none;font-size:12px;gap:8px}.joinbar .tip{display:none}.joinbar #joinMsg{flex:1;line-height:1.3;white-space:normal}.toast{bottom:108px}}
 
 @media (max-width:980px){
   body{overflow:auto}
@@ -180,8 +180,8 @@ textarea{width:100%;min-height:72px;font-family:var(--font-body);font-size:12px;
 <aside id="lib" aria-label="Module library">
   <h2>Modules</h2>
   <div class="libgrid" id="libgrid"></div>
-  <p class="hint">Click a module to add it, or drag it onto the plan. Pieces snap edge-to-edge (and swing to meet the Arc's angled ends). Left / right is as you stand facing the sofa.</p>
-  <p class="hint"><kbd>R</kbd> rotate 90° · <kbd>Q</kbd>/<kbd>E</kbd> ±15° · <kbd>M</kbd> mirror · <kbd>D</kbd> duplicate · <kbd>Del</kbd> remove · arrows nudge 1&nbsp;cm (<kbd>Shift</kbd> 10&nbsp;cm) · hold <kbd>Alt</kbd> to drag without snapping</p>
+  <p class="hint">Click a module to add it, or drag it onto the plan. Pieces snap edge-to-edge as you drag. To join any side to any side, use <b>Clip sides</b>: tap a side of the selected module, then the side it should clip to, and it turns to line up. Left / right is as you stand facing the sofa.</p>
+  <p class="hint"><kbd>R</kbd> rotate 90° · <kbd>Q</kbd>/<kbd>E</kbd> ±15° · <kbd>M</kbd> mirror · <kbd>J</kbd> clip sides · <kbd>D</kbd> duplicate · <kbd>Del</kbd> remove · arrows nudge 1&nbsp;cm (<kbd>Shift</kbd> 10&nbsp;cm) · hold <kbd>Alt</kbd> to drag without snapping</p>
 </aside>
 
 <div id="planwrap">
@@ -191,9 +191,11 @@ textarea{width:100%;min-height:72px;font-family:var(--font-body);font-size:12px;
     <button class="btn" id="fit">Fit to view</button>
     <button class="btn" id="zoomIn" aria-label="Zoom in">+</button>
     <button class="btn" id="zoomOut" aria-label="Zoom out">−</button>
+    <button class="btn" id="joinBtn" aria-pressed="false" title="Pick a side of one module, then a side of another (J)">Clip sides</button>
     <button class="btn" id="measureBtn" aria-pressed="false" title="Drag on the plan to measure">Tape measure</button>
     <button class="btn" id="labelsBtn" aria-pressed="true">Labels</button>
   </div>
+  <div class="joinbar" id="joinbar" role="status"><span class="step" id="joinStep"></span><span id="joinMsg"></span><span class="tip" id="joinTip" style="color:var(--muted);font-weight:400"></span><button class="btn" id="joinCancel">Done</button></div>
   <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -364,6 +366,76 @@ function attach(p,mi,target,ti,align='start'){
   p.x+=bx-ax;p.y+=by-ay;p.rot=Math.round(p.rot*100)/100;return p;
 }
 
+/* ---------- Clip sides: join any side of one module to any side of another ---------- */
+let join=null, joinTargets=[]; // join={mi?} while active; targets rebuilt each render
+// Turn p so its edge mi faces static edge s (back to back), then slide along s:
+// t = where along s the user tapped (0 start … 1 end): near an end lines up that end, middle centres.
+function joinTo(p,mi,s,t){
+  const m=worldEdges(p)[mi];
+  const am=Math.atan2(m[3]-m[1],m[2]-m[0]),as=Math.atan2(s[3]-s[1],s[2]-s[0]);
+  p.rot=norm(p.rot+(as+Math.PI-am)*180/Math.PI);
+  const e=worldEdges(p)[mi];
+  const le=Math.hypot(e[2]-e[0],e[3]-e[1]),ls=Math.hypot(s[2]-s[0],s[3]-s[1]);
+  let a,b;
+  if(Math.abs(le-ls)<1||(t>0.3&&t<0.7)){a=[(e[0]+e[2])/2,(e[1]+e[3])/2];b=[(s[0]+s[2])/2,(s[1]+s[3])/2];}
+  else if(t<=0.3){a=[e[2],e[3]];b=[s[0],s[1]];}
+  else{a=[e[0],e[1]];b=[s[2],s[3]];}
+  p.x+=b[0]-a[0];p.y+=b[1]-a[1];p.rot=Math.round(norm(p.rot)*100)/100;
+}
+const MIN_SIDE=15; // ignore tiny return edges (arm fronts, lobe steps)
+function edgeLen(e){return Math.hypot(e[2]-e[0],e[3]-e[1]);}
+function insetEdge(e,dd,trim){const dx=e[2]-e[0],dy=e[3]-e[1],L=Math.hypot(dx,dy)||1,nx=dy/L,ny=-dx/L;
+  return [e[0]-nx*dd+dx*trim,e[1]-ny*dd+dy*trim,e[2]-nx*dd-dx*trim,e[3]-ny*dd-dy*trim];}
+function drawJoin(k){
+  joinTargets=[];if(!join)return;
+  const p=state.pieces.find(q=>q.id===sel);if(!p)return;
+  const g=el('g',{},svg);
+  const mark=(e,cls,info)=>{const t=insetEdge(e,5/k,0.1);
+    el('line',{x1:t[0],y1:t[1],x2:t[2],y2:t[3],class:'jbar '+cls,'vector-effect':'non-scaling-stroke'},g);
+    el('circle',{cx:(t[0]+t[2])/2,cy:(t[1]+t[3])/2,r:5/k,class:'jdot '+cls,'vector-effect':'non-scaling-stroke'},g);
+    if(info)joinTargets.push({...info,line:t,edge:e});};
+  const own=worldEdges(p);
+  if(join.mi==null){own.forEach((e,i)=>{if(edgeLen(e)>=MIN_SIDE)mark(e,'',{kind:'src',pid:p.id,mi:i});});return;}
+  mark(own[join.mi],'src',{kind:'src',pid:p.id,mi:join.mi});
+  own.forEach((e,i)=>{if(i!==join.mi&&edgeLen(e)>=MIN_SIDE)joinTargets.push({kind:'src',pid:p.id,mi:i,line:insetEdge(e,5/k,0.1),edge:e,ghost:true});});
+  for(const o of state.pieces){if(o.id===p.id)continue;worldEdges(o).forEach((e,i)=>{if(edgeLen(e)>=MIN_SIDE)mark(e,'',{kind:'dst',pid:o.id,ti:i});});}
+  wallEdges().forEach((e,i)=>mark(insetEdge(e,-8/k,0),'',{kind:'dst',wall:i}));
+}
+function syncJoin(){
+  const bar=document.getElementById('joinbar'),btn=document.getElementById('joinBtn');
+  btn.classList.toggle('on',!!join);btn.setAttribute('aria-pressed',!!join);bar.classList.toggle('show',!!join);svg.classList.toggle('joining',!!join);
+  if(!join)return;
+  const p=state.pieces.find(q=>q.id===sel);
+  const [st,msg]=!p?['Step 1','Tap the module you want to move']:join.mi==null?['Step 1',`Tap the side of the ${p.type} to clip`]:
+    ['Step 2','Tap the side to clip it to'];
+  document.getElementById('joinStep').textContent=st;document.getElementById('joinMsg').textContent=msg;
+  document.getElementById('joinTip').textContent=p&&join.mi!=null?'Near an end lines up the ends; the middle centres it.':'Esc to finish';
+}
+function setJoin(on){join=on?{}:null;if(measuring)setMeasure(false);syncJoin();render();}
+// Returns true when the tap was used by clip mode
+function joinTap(w,ev){
+  const k=scale(),reach=(ev.pointerType==='mouse'?12:22)/k;
+  const near=(list)=>{let best=null,bd=1e9;for(const t of list){const d=segDist(w,[t.line[0],t.line[1]],[t.line[2],t.line[3]]);if(d<bd){bd=d;best=t;}}return [best,bd];};
+  let [t,d]=near(joinTargets);
+  if(!t||d>reach){ // tapped inside a module rather than on a side: use that module's nearest side
+    const g=ev.target.closest('.piece');const pid=g?+g.dataset.id:null;
+    if(pid==null)return false;
+    const p=state.pieces.find(q=>q.id===sel);
+    if(pid!==sel&&(!p||join.mi==null)){sel=pid;join={};renderInspector();syncJoin();render();return true;}
+    [t,d]=near(joinTargets.filter(x=>(x.pid===pid)));if(!t)return true;
+  }
+  if(t.kind==='src'){join.mi=t.mi;syncJoin();render();return true;}
+  const p=state.pieces.find(q=>q.id===sel);if(!p)return true;
+  const s=t.wall!=null?wallEdges()[t.wall]:t.edge;
+  const sd=[s[2]-s[0],s[3]-s[1]],L2=sd[0]*sd[0]+sd[1]*sd[1]||1;
+  const tt=Math.max(0,Math.min(1,((w[0]-s[0])*sd[0]+(w[1]-s[1])*sd[1])/L2));
+  pushHist();joinTo(p,join.mi,s,tt);
+  const other=t.wall!=null?'the wall':state.pieces.find(q=>q.id===t.pid).type;
+  join=null;syncJoin();changed();
+  toast(badSet.has(p.id)?`Clipped, but it now overlaps another module. Undo or pick another side.`:`Clipped to ${other}`);
+  return true;
+}
+
 /* ---------- Units ---------- */
 function fmt(cm,short){const u=state.units;
   if(u==='mm')return Math.round(cm*10)+(short?'':' mm');
@@ -528,6 +600,7 @@ function render(){
     for(const p of [a,b])el('circle',{cx:p[0],cy:p[1],r:3/k,fill:'var(--warn)'},svg);
     const mfs=fsz(9,13,k);chip(svg,(a[0]+b[0])/2,(a[1]+b[1])/2-mfs*0.6,[fmt(Math.hypot(b[0]-a[0],b[1]-a[1]))],mfs,'measuretext');}
   if(state.labels){svg.appendChild(labelLayer);placeLabels(labelLayer,k);}
+  drawJoin(k);
   renderReadout();
 }
 function renderReadout(){
@@ -570,6 +643,7 @@ function renderInspector(){
     <div class="row">
       <button class="btn" data-act="rot">Rotate 90°</button>
       <button class="btn" data-act="mirror" ${MIRROR_OF[p.type]||d.mirrorable||p.type==='Cube Corner'?'':'disabled'}>Mirror</button>
+      <button class="btn" data-act="join">Clip a side…</button>
       <button class="btn" data-act="dup">Duplicate</button>
       <button class="btn danger" data-act="del">Remove</button>
     </div>
@@ -609,7 +683,7 @@ function renderSwatches(){
     b.setAttribute('aria-pressed',f.name===state.fabric);b.onclick=()=>{pushHist();state.fabric=f.name;changed(true);};s.appendChild(b);}
   document.getElementById('fabricName').textContent=`${state.fabric} · ${FAB[state.fabric].weave}`;
 }
-function changed(all){render();renderInspector();renderParts();if(all){renderLib();renderSwatches();}save();}
+function changed(all){syncJoin();render();renderInspector();renderParts();if(all){renderLib();renderSwatches();}save();}
 
 /* ---------- Actions ---------- */
 function addPiece(type,at){
@@ -632,6 +706,7 @@ function act(a){
   if(a==='mirror'){pushHist();if(MIRROR_OF[p.type])p.type=MIRROR_OF[p.type];else if(DEFS[p.type].mirrorable)p.flip=!p.flip;else if(p.type==='Cube Corner')p.rot=norm(p.rot+90);}
   if(a==='dup'){pushHist();const b=pieceBox(p);const n={...p,id:nextId++,x:p.x+(b.x1-b.x0)};state.pieces.push(n);snapPiece(n,8);sel=n.id;}
   if(a==='del'){pushHist();state.pieces=state.pieces.filter(q=>q.id!==p.id);sel=null;}
+  if(a==='join'){setJoin(true);return;}
   changed();
 }
 
@@ -641,6 +716,7 @@ svg.addEventListener('pointerdown',ev=>{
   svg.setPointerCapture(ev.pointerId);pointers.set(ev.pointerId,[ev.clientX,ev.clientY]);
   if(pointers.size===2){drag=null;const [a,b]=[...pointers.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),view:{...view}};return;}
   const w=toWorld(ev);
+  if(join&&joinTap(w,ev)){drag=null;return;}
   if(measuring){measure=[w,w];drag={kind:'measure'};render();return;}
   const g=ev.target.closest('.piece');
   if(g){const p=state.pieces.find(q=>q.id===+g.dataset.id);sel=p.id;
@@ -665,7 +741,7 @@ svg.addEventListener('pointermove',ev=>{
 function endPointer(ev){
   pointers.delete(ev.pointerId);if(pointers.size<2)pinch=null;
   if(!drag)return;
-  if(drag.kind==='pan'&&!drag.moved&&sel!==null){sel=null;changed();}
+  if(drag.kind==='pan'&&!drag.moved&&sel!==null&&!join){sel=null;changed();}
   if(drag.kind==='piece'){if(drag.moved){hist.push(drag.hist);fut.length=0;drag.orig.rot=drag.p.rot;}changed();}
   if(drag.kind==='measure'){render();}
   drag=null;
@@ -694,6 +770,8 @@ window.addEventListener('keydown',ev=>{
   const mod=ev.ctrlKey||ev.metaKey;
   if(mod&&ev.key.toLowerCase()==='z'){ev.preventDefault();ev.shiftKey?redo():undo();return;}
   if(mod&&ev.key.toLowerCase()==='y'){ev.preventDefault();redo();return;}
+  if(ev.key==='Escape'&&join){setJoin(false);return;}
+  if(ev.key.toLowerCase()==='j'&&!mod){setJoin(!join);return;}
   if(ev.key==='Escape'){measuring=false;measure=null;setMeasure(false);sel=null;changed();return;}
   const p=state.pieces.find(q=>q.id===sel);if(!p)return;
   const k=ev.key.toLowerCase();
@@ -720,7 +798,9 @@ document.getElementById('fit').onclick=fit;
 document.getElementById('zoomIn').onclick=()=>zoomAt(0.8,view.x+view.w/2,view.y+view.h/2);
 document.getElementById('zoomOut').onclick=()=>zoomAt(1.25,view.x+view.w/2,view.y+view.h/2);
 function setMeasure(on){measuring=on;const b=document.getElementById('measureBtn');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);svg.classList.toggle('measuring',on);if(!on){measure=null;render();}}
-document.getElementById('measureBtn').onclick=()=>setMeasure(!measuring);
+document.getElementById('measureBtn').onclick=()=>{if(join)setJoin(false);setMeasure(!measuring);};
+document.getElementById('joinBtn').onclick=()=>setJoin(!join);
+document.getElementById('joinCancel').onclick=()=>setJoin(false);
 document.getElementById('labelsBtn').onclick=e=>{state.labels=!state.labels;e.target.classList.toggle('on',state.labels);e.target.setAttribute('aria-pressed',state.labels);render();save();};
 document.getElementById('units').onchange=e=>{state.units=e.target.value;changed(true);};
 const roomBtn=document.getElementById('roomToggle');
