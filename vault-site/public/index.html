@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FF007F">
+<meta name="robots" content="noindex, nofollow">
+<title>Idea Vault</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23FF007F'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white'>&#9733;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Goofy Goober look, borrowed from Off Script (offscript.goofygoober.tech): hot pink, purple,
+   cyan and yellow on blush paper, loud uppercase Bricolage headlines, pill buttons, soft purple shadows. */
+:root{
+  --ink:#1b1020; --soft-ink:#5d4d66; --bg:#FFF5FA; --paper:#fff; --line:rgba(123,31,162,.14);
+  --pink:#FF007F; --pink-s:#FFD9EB; --purple:#7B1FA2; --lilac-s:#EFE3FF; --cyan:#00B8D4; --cyan-s:#D4F9FF;
+  --yellow:#FFEA00; --lemon-s:#FFF7BF; --ok:#0F8A5F; --ok-s:#D7F7E8; --bad:#C2185B; --warn:#8A5A00;
+  --r:26px; --r-s:16px;
+  --sh:0 18px 40px rgba(123,31,162,.12),0 3px 10px rgba(27,16,32,.06);
+  --sh-s:0 8px 20px rgba(123,31,162,.10);
+  --sh-h:0 26px 50px rgba(255,0,127,.18),0 4px 12px rgba(27,16,32,.08);
+  --display:"Bricolage Grotesque","Space Grotesk",system-ui,sans-serif;
+  --body:"Space Grotesk",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#FBEFF6; --soft-ink:#C9B5D4; --bg:#170C1C; --paper:#24142B; --line:rgba(239,227,255,.14);
+  --pink-s:#4A1531; --lilac-s:#33204A; --cyan-s:#0E3A42; --lemon-s:#3D3810; --ok:#5FE0AC; --ok-s:#12392B; --bad:#FF6FA9; --warn:#FFD86B;
+  --sh:0 18px 40px rgba(0,0,0,.45); --sh-s:0 8px 20px rgba(0,0,0,.35); --sh-h:0 26px 50px rgba(255,0,127,.28);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#FBEFF6; --soft-ink:#C9B5D4; --bg:#170C1C; --paper:#24142B; --line:rgba(239,227,255,.14);
+  --pink-s:#4A1531; --lilac-s:#33204A; --cyan-s:#0E3A42; --lemon-s:#3D3810; --ok:#5FE0AC; --ok-s:#12392B; --bad:#FF6FA9; --warn:#FFD86B;
+  --sh:0 18px 40px rgba(0,0,0,.45); --sh-s:0 8px 20px rgba(0,0,0,.35); --sh-h:0 26px 50px rgba(255,0,127,.28);
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;padding:0 16px 64px;overflow-x:clip}
+::selection{background:var(--pink);color:#fff}
+main{max-width:920px;margin:0 auto;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:.95;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(30px,5.4vw,44px);letter-spacing:1px;text-transform:uppercase}
+h3{font-weight:700;font-size:20px;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+.label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);background:var(--lilac-s);padding:6px 12px;border-radius:999px;width:max-content;max-width:100%}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);flex:0 0 auto}
+.muted{color:var(--soft-ink)}
+a{color:var(--pink);font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--paper);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:var(--sh-s);transition:transform .15s,box-shadow .15s,background .15s}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button.primary{background:var(--pink);color:#fff;box-shadow:0 12px 24px rgba(255,0,127,.28)}
+button.primary:hover:not(:disabled){box-shadow:0 16px 30px rgba(255,0,127,.36)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:11px 14px;width:100%;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--pink)}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+section{display:grid;gap:16px;min-width:0}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;margin:0 -16px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:920px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:1.5px;text-transform:uppercase;line-height:1;display:flex;gap:10px;align-items:center}
+.brand b{color:var(--pink);font-weight:800}
+.brand i{width:34px;height:34px;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:linear-gradient(145deg,var(--pink),var(--purple));display:grid;place-items:center;color:#fff;font-style:normal;font-size:17px;box-shadow:var(--sh-s)}
+.who{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;min-width:0}
+.who span{background:var(--paper);box-shadow:var(--sh-s);padding:8px 12px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+.who a{font-size:12.5px;text-decoration:none;white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;padding:44px 0 8px;display:grid;gap:16px}
+.hero h1{font-weight:800;font-size:clamp(48px,11vw,104px);letter-spacing:1.5px;text-transform:uppercase;max-width:11ch}
+.hero h1 span{color:var(--pink)}
+.hero p{font-size:clamp(17px,2.4vw,20px);color:var(--soft-ink);margin:0;max-width:36ch}
+.hero .blob{position:absolute;z-index:-1;right:-40px;top:20px;width:min(340px,60vw);aspect-ratio:1;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:linear-gradient(145deg,var(--pink) 0%,#ff4fa5 45%,var(--purple) 100%);opacity:.16;filter:blur(2px)}
+.hero .dot{position:absolute;z-index:-1;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.hero .blob{animation:morph 12s ease-in-out infinite alternate}@keyframes morph{50%{border-radius:55% 45% 40% 60%/42% 58% 42% 58%}}}
+
+/* North Star */
+.star{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--pink) 0%,#E0007A 40%,var(--purple) 100%);color:#fff;border-radius:var(--r);padding:28px;display:grid;gap:12px;box-shadow:var(--sh-h)}
+.star::after{content:"";position:absolute;right:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:var(--yellow);opacity:.9;z-index:0}
+.star > *{position:relative;z-index:1}
+.star .label{background:rgba(255,255,255,.18);color:#fff}
+.star .label::before{background:var(--yellow)}
+.star h2{font-size:clamp(34px,7vw,60px);color:#fff}
+.star p{margin:0;max-width:60ch;color:rgba(255,255,255,.88)}
+.star .muted{color:rgba(255,255,255,.85)}
+.star .meta{display:flex;flex-wrap:wrap;gap:8px;font-weight:700;font-size:13px}
+.star .meta > span{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px}
+.star button{background:#fff;color:var(--pink);box-shadow:none}
+.star button.primary{background:var(--yellow);color:var(--ink)}
+.star form{display:grid;gap:10px;max-width:560px}
+.star input,.star textarea{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.star input::placeholder,.star textarea::placeholder{color:rgba(255,255,255,.7)}
+.star-links{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.star-links a{color:#1b1020;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;text-decoration:none}
+
+/* Resurface */
+.picks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.pick{background:var(--paper);border-radius:22px;box-shadow:var(--sh);padding:20px;display:grid;gap:10px;align-content:start;min-width:0;transition:transform .2s,box-shadow .2s}
+.pick:hover{transform:translateY(-5px);box-shadow:var(--sh-h)}
+.pick:nth-child(3n+1){border-top:6px solid var(--pink)}
+.pick:nth-child(3n+2){border-top:6px solid var(--cyan)}
+.pick:nth-child(3n+3){border-top:6px solid var(--yellow)}
+.pick .why{font-size:14px;color:var(--soft-ink)}
+.ask{background:var(--cyan-s);border-radius:var(--r);padding:20px;display:grid;gap:12px}
+.ask strong{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.5px}
+.ask-out{white-space:pre-wrap;min-width:0;background:var(--paper);border-radius:var(--r-s);padding:14px 16px}
+
+/* Capture */
+.capture{display:grid;gap:12px;grid-template-columns:1fr 2fr auto;align-items:end;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.capture label{display:grid;gap:6px;min-width:0;font-weight:700;font-size:13px}
+@media (max-width:640px){.capture{grid-template-columns:1fr}}
+.nudge{font-size:14px;color:var(--warn);background:var(--lemon-s);padding:10px 14px;border-radius:var(--r-s);font-weight:500}
+
+/* Stats */
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));font-variant-numeric:tabular-nums}
+.stat{background:var(--paper);border-radius:20px;box-shadow:var(--sh-s);padding:16px;display:grid;gap:6px;align-content:start}
+.stat b{display:block;font:800 40px/1 var(--display);color:var(--pink)}
+.stat:nth-child(3n+2) b{color:var(--purple)}
+.stat:nth-child(3n+3) b{color:var(--cyan)}
+.stat .label{background:none;padding:0;color:var(--soft-ink);font-size:10px;letter-spacing:1.5px}
+.stat .label::before{display:none}
+
+/* Archive */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{padding:8px 14px;font-size:13px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:16px}
+.item{background:var(--paper);border-radius:22px;box-shadow:var(--sh);padding:20px;display:grid;gap:10px;min-width:0}
+.item-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.item-top h3{min-width:0;overflow-wrap:anywhere;font-size:22px}
+.chip{font-weight:700;font-size:11px;line-height:1;letter-spacing:1.5px;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--lilac-s);color:var(--purple);white-space:nowrap}
+.s-spark{background:var(--lemon-s);color:var(--warn)}
+.s-testing,.s-pursuing{background:var(--pink);color:#fff !important}
+.s-shipped{background:var(--ok);color:#fff !important}
+.s-completed{background:var(--purple);color:#fff !important}
+.s-killed{background:transparent;color:var(--soft-ink);text-decoration:line-through;box-shadow:inset 0 0 0 2px var(--line)}
+.s-unreviewed{background:transparent;box-shadow:inset 0 0 0 2px var(--purple)}
+.s-archived{background:transparent;color:var(--soft-ink);box-shadow:inset 0 0 0 2px var(--line)}
+.s-parked{background:var(--cyan-s);color:var(--ink)}
+.fit-helps{color:var(--ok);font-weight:700}
+.fit-distracts{color:var(--bad);font-weight:700}
+.facts{font-size:13px;color:var(--soft-ink);display:flex;flex-wrap:wrap;gap:4px 16px;font-variant-numeric:tabular-nums}
+.item details summary{cursor:pointer;color:var(--purple);font-weight:700;font-size:14px;width:max-content}
+.edit{display:grid;gap:12px;grid-template-columns:1fr 1fr;padding-top:12px}
+.edit label{display:grid;gap:6px;font-size:13px;font-weight:700;min-width:0}
+.edit .wide{grid-column:1/-1}
+@media (max-width:640px){.edit{grid-template-columns:1fr}}
+.empty{padding:22px;background:var(--paper);border-radius:var(--r-s);box-shadow:var(--sh-s);color:var(--soft-ink);text-align:center;font-weight:500}
+.bridge{background:var(--lilac-s);border-radius:var(--r);padding:24px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button{padding:8px 13px;font-size:13px}
+.star-btn[aria-pressed="true"]{background:var(--yellow);color:#1b1020}
+.quiet{font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;background:var(--cyan-s);white-space:nowrap}
+.quiet.old{background:var(--pink-s);color:var(--bad)}
+.starbox{background:var(--lemon-s);border-radius:var(--r-s);padding:16px;display:grid;gap:10px}
+.donebox{background:var(--lilac-s);border-radius:var(--r-s);padding:16px;display:grid;gap:10px}
+.critique{border-left:4px solid var(--pink);padding:4px 0 4px 12px;white-space:pre-wrap;font-size:14.5px}
+.stages{display:grid;gap:10px}
+.stage{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:start;background:var(--paper);border-radius:var(--r-s);box-shadow:var(--sh-s);padding:14px 16px}
+.stage .chip{justify-self:start}
+.stage p{margin:0;font-size:15px}
+@media (max-width:640px){.stage{grid-template-columns:1fr;gap:8px}}
+.summary{font-size:15.5px;max-width:70ch}
+.repo-name{font-size:12px;color:var(--soft-ink);margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+.where{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.loc{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:6px 12px;background:var(--cyan-s);text-decoration:none;color:var(--ink);font-weight:700}
+.loc b{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--soft-ink)}
+.maybe{border:2px dashed var(--pink);border-radius:var(--r-s);padding:14px;display:grid;gap:8px;font-size:14px}
+.maybe-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.maybe-row > div{min-width:0;overflow-wrap:anywhere}
+.journey{display:grid;gap:0;border-left:4px solid var(--pink);margin-left:8px}
+.j-item{position:relative;padding:0 0 20px 22px;display:grid;gap:4px;min-width:0}
+.j-item::before{content:"";position:absolute;left:-12px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--purple);border:4px solid var(--bg)}
+.j-item.shipped::before{background:var(--ok)}
+.j-item strong{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.5px}
+.j-date{font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft-ink)}
+.j-proud{font-size:15px;background:var(--paper);border-radius:14px;padding:8px 12px;box-shadow:var(--sh-s)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--sh);max-width:calc(100vw - 32px);text-align:center;z-index:30}
+[hidden]{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .label,:root:not([data-theme="light"]) .chip{color:var(--ink)}:root:not([data-theme="light"]) .item details summary{color:var(--soft-ink)}}
+:root[data-theme="dark"] .label,:root[data-theme="dark"] .chip{color:var(--ink)}
+:root[data-theme="dark"] .item details summary{color:var(--soft-ink)}
+.star .label{color:#fff !important}
+footer{max-width:920px;margin:24px auto 0;text-align:center;font-size:13px;color:var(--soft-ink)}
+</style>
+
+</head>
+<body>
+
+
+<header class="top"><div class="top-in">
+  <div class="brand"><i aria-hidden="true">&#9733;</i>Idea<b>Vault</b></div>
+  <div class="who" hidden><span id="who-email"></span><a href="/cdn-cgi/access/logout">Sign out</a></div>
+</div></header>
+<main>
+  <header class="hero">
+    <div class="blob" aria-hidden="true"></div>
+    <span class="dot" aria-hidden="true" style="width:22px;height:22px;background:var(--yellow);right:28%;top:30px"></span>
+    <span class="dot" aria-hidden="true" style="width:14px;height:14px;background:var(--cyan);right:4%;top:360px"></span>
+    <div class="label">A goofy goober thing</div>
+    <h1>Nothing gets <span>buried</span> here.</h1>
+    <p>Every idea, brand and repo in one place, measured against the one goal that matters right now.</p>
+  </header>
+
+  <section class="star" id="star" aria-labelledby="star-title">
+    <div class="label">North Star</div>
+    <div id="star-view">
+      <h2 id="star-title">No North Star set yet</h2>
+      <p id="star-why" class="muted"></p>
+    </div>
+    <div class="meta" id="star-meta"></div>
+    <div class="row"><button id="star-edit" type="button">Edit North Star</button></div>
+    <form id="star-form" hidden>
+      <input id="g-title" placeholder="The one goal (e.g. Land a new job)" required>
+      <textarea id="g-why" placeholder="Why it matters now"></textarea>
+      <input id="g-deadline" type="date" aria-label="Deadline">
+      <input id="g-weekly" placeholder="Weekly target (e.g. 5 applications, 2 coffee chats)">
+      <input id="g-next" placeholder="Next concrete action">
+      <div class="row"><button class="primary" type="submit">Save</button><button type="button" id="star-cancel">Cancel</button></div>
+    </form>
+  </section>
+
+  <section class="resurface" aria-labelledby="rs-title">
+    <div class="head"><h2 id="rs-title">Worth a second look</h2><span class="label">picked from your archive</span></div>
+    <div class="picks" id="picks"><div class="empty">Your archive is loading. Ideas that fit your North Star and have gone quiet the longest show up here.</div></div>
+    <div class="ask" id="ask" hidden>
+      <div class="row" style="justify-content:space-between">
+        <strong>Ask Claude what to focus on this week</strong>
+        <div class="row"><button class="primary" id="ask-btn" type="button">Ask Claude</button><button id="ask-stop" type="button" hidden>Stop</button></div>
+      </div>
+      <div class="ask-out" id="ask-out">Claude reads your North Star and every idea in the vault, then names at most one idea to touch this week and one action toward your goal.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cap-title">
+    <h2 id="cap-title">Capture a spark</h2>
+    <form class="capture" id="cap-form">
+      <label>Name<input id="c-name" required placeholder="Working name"></label>
+      <label>One line<input id="c-line" placeholder="Who it's for and what it does"></label>
+      <button class="primary" type="submit">Add to vault</button>
+    </form>
+    <div class="nudge" id="nudge" hidden></div>
+  </section>
+
+  <section aria-labelledby="stat-title">
+    <h2 id="stat-title">Your pattern, last 30 days</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section aria-labelledby="j-title">
+    <div class="head"><h2 id="j-title">How far you've come</h2><span class="label" id="j-count"></span></div>
+    <p class="muted" style="margin:0">Ideas you finished and were happy to close, plus ones you shipped. Nothing here is unfinished; it's your record.</p>
+    <div class="journey" id="journey"></div>
+  </section>
+
+  <section aria-labelledby="v-title">
+    <div class="head"><h2 id="v-title">The archive</h2><input id="search" placeholder="Search ideas" style="max-width:240px"></div>
+    <div class="filters" id="filters"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section aria-labelledby="st-title">
+    <h2 id="st-title">How an idea moves</h2>
+    <p class="muted" style="margin:0">Each stage has one job and one exit test. Nothing moves forward on enthusiasm alone.</p>
+    <div class="stages">
+      <div class="stage"><span class="chip s-unreviewed">Unreviewed</span><p>Found in an old repo or chat. Job: write one line on what it was and why it stalled, then sort it. Two minutes each.</p></div>
+      <div class="stage"><span class="chip">Spark</span><p>A captured idea. Job: nothing yet. It waits until nothing else is in testing. Exit: you run the Idea Gauntlet on it.</p></div>
+      <div class="stage"><span class="chip s-testing">Testing</span><p>Only one at a time, 14 days max. Job: prove people want it before building. Talk to 5 to 10 likely users, put up a one-page sign-up or pre-order, try a manual version for one person. Exit: two of three tests hit their number, or it gets parked or killed.</p></div>
+      <div class="stage"><span class="chip s-pursuing">Pursuing</span><p>Earned the right to be built. Job: the smallest version that one real person uses, in 2 to 4 weeks. Exit: someone uses it or pays without you pushing them.</p></div>
+      <div class="stage"><span class="chip s-shipped">Shipped</span><p>Used in the real world, even if it later changed direction. Job: write what happened and what you learned. This is your track record and portfolio.</p></div>
+      <div class="stage"><span class="chip s-completed">Completed</span><p>Finished and you're satisfied. No more work owed. It moves to How far you've come, with a note on what you got out of it.</p></div>
+      <div class="stage"><span class="chip">Parked</span><p>Not now. Always has a reason. Star it if you truly want to come back.</p></div>
+      <div class="stage"><span class="chip s-archived">Archived</span><p>Honestly done with. Hidden from the main list, never deleted, still searchable.</p></div>
+      <div class="stage"><span class="chip s-killed">Killed</span><p>Tested and failed. The reason stays as a lesson.</p></div>
+    </div>
+  </section>
+
+  <section class="bridge" aria-labelledby="b-title">
+    <h2 id="b-title">Bring it into a chat</h2>
+    <p class="muted" style="margin:0">Copy the vault, paste it into any Claude chat, and the Idea Gauntlet skill checks new ideas against everything here. When Claude hands back an <code>idea-vault</code> JSON block, paste it below to save it.</p>
+    <div class="row"><button id="copy" type="button">Copy vault for Claude</button></div>
+    <textarea id="import" placeholder='Paste an idea-vault JSON block from Claude, e.g. {"ideas":[{"name":"…","status":"parked"}]}'></textarea>
+    <div class="row"><button id="import-btn" type="button">Save to vault</button><span id="import-msg" class="muted"></span></div>
+  </section>
+</main>
+<footer>Private to you. Signed in with Google through Cloudflare Access.</footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------- Cloudflare bridge: same db/sample/user API the claude.ai version used ---------- */
+const claude = (() => {
+  async function api(method, path, body){
+    const r = await fetch("/api/docs/" + path, { method, credentials:"same-origin", headers: body ? {"content-type":"application/json"} : {}, body: body ? JSON.stringify(body) : undefined });
+    if (method === "GET" && r.status === 404) return null;
+    if (r.status === 401 || r.status === 403) { location.reload(); throw new Error("signed out"); }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+  const listeners = new Set();
+  const refresh = () => Promise.all([...listeners].map(l => l()));
+  const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+  setInterval(() => { if (document.visibilityState === "visible" && !typing()) refresh(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !typing()) refresh(); });
+  const watch = (fn, cb, err) => { const l = async () => { try { cb(await fn()); } catch (e) { err && err(e); } }; listeners.add(l); l(); return () => listeners.delete(l); };
+  const doc = path => {
+    const get = async () => { const d = await api("GET", path); return { exists: !!d, data: () => d ? d.data : undefined }; };
+    return {
+      get,
+      async set(obj){ await api("PUT", path, obj); refresh(); },
+      async update(obj){ await api("PATCH", path, obj); refresh(); },
+      onSnapshot: (cb, err) => watch(get, cb, err),
+    };
+  };
+  const collection = name => ({
+    onSnapshot: (cb, err) => watch(async () => { const r = await api("GET", name); return { docs: r.docs.map(d => ({ id: d.id, data: () => d.data })) }; }, cb, err),
+  });
+  let me = null;
+  const getMe = async () => me ??= await fetch("/api/me", { credentials:"same-origin" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  async function sample(prompt, opts = {}){
+    const r = await fetch("/api/ask", { method:"POST", credentials:"same-origin", signal: opts.signal, headers:{"content-type":"application/json"}, body: JSON.stringify({ prompt }) })
+      .catch(e => { throw Object.assign(new Error("x"), { code: e.name === "AbortError" ? "cancelled" : "network", text: "" }); });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error("x"), { code: r.status === 429 ? "rate_limited" : r.status === 503 ? "sampling_disabled" : "error", text: j.error || "" });
+    opts.onText?.({ text: j.text });
+    return { text: j.text };
+  }
+  return {
+    me: getMe,
+    async use(name){
+      if (name === "db") return { doc, collection };
+      if (name === "user") return { can: async () => true };
+      if (name === "sample") return (await getMe()).claude ? sample : null;
+      return null;
+    },
+  };
+})();
+claude.me().then(m => { if (m.email) { const w = document.getElementById("who-email"); w.textContent = m.email; w.parentElement.hidden = false; } });
+
+const STATUSES = ["unreviewed","spark","testing","pursuing","shipped","completed","parked","archived","killed"];
+const STATUS_LABEL = {unreviewed:"Unreviewed",spark:"Spark",testing:"Testing",pursuing:"Pursuing",shipped:"Shipped",completed:"Completed",parked:"Parked",archived:"Archived",killed:"Killed"};
+const FITS = {helps:"Helps goal",neutral:"Neutral",distracts:"Distracts"};
+const state = { ideas: [], goal: null, filter: "all", q: "", canWrite: true };
+let db = null;
+const $ = id => document.getElementById(id);
+const DAY = 864e5;
+const daysSince = iso => iso ? Math.floor((Date.now() - new Date(iso).getTime()) / DAY) : null;
+const today = () => new Date().toISOString();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60) || ("idea-" + Date.now());
+
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2200); }
+
+/* ---------- North Star ---------- */
+function renderGoal(){
+  const g = state.goal;
+  $("star-title").textContent = g?.title || "No North Star set yet";
+  $("star-why").textContent = g?.why || "Set the one goal everything else gets measured against.";
+  const meta = [];
+  if (g?.deadline){ const left = Math.ceil((new Date(g.deadline) - Date.now())/DAY); meta.push(`${left >= 0 ? left + " days left" : Math.abs(left) + " days past deadline"}`); }
+  if (g?.weekly) meta.push("This week: " + g.weekly);
+  if (g?.next) meta.push("Next: " + g.next);
+  $("star-meta").innerHTML = meta.map(m=>`<span>${esc(m)}</span>`).join("")
+    + ((g?.links||[]).length ? `<div class="star-links">${g.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : "");
+}
+$("star-edit").onclick = () => {
+  const g = state.goal || {};
+  $("g-title").value = g.title||""; $("g-why").value = g.why||""; $("g-deadline").value = (g.deadline||"").slice(0,10);
+  $("g-weekly").value = g.weekly||""; $("g-next").value = g.next||"";
+  $("star-form").hidden = false; $("star-edit").hidden = true;
+};
+$("star-cancel").onclick = () => { $("star-form").hidden = true; $("star-edit").hidden = false; };
+$("star-form").onsubmit = async e => {
+  e.preventDefault();
+  const g = { title:$("g-title").value.trim(), why:$("g-why").value.trim(), deadline:$("g-deadline").value||"", weekly:$("g-weekly").value.trim(), next:$("g-next").value.trim(), updatedAt: today() };
+  try { await db.doc("goals/north-star").set(g); toast("North Star saved"); } catch(err){ toast("Couldn't save. You may only have view access."); }
+  $("star-form").hidden = true; $("star-edit").hidden = false;
+};
+
+/* ---------- Resurface ---------- */
+function resurfaceScore(i){
+  const fit = (i.goalFit === "helps" ? 3 : i.goalFit === "distracts" ? -2 : 0) + (i.starred ? 4 : 0);
+  const quality = (Number(i.score)||0) / 16 * 3;
+  const quiet = Math.min((daysSince(i.lastTouched || i.born) ?? 0) / 30, 3);
+  return fit + quality + quiet;
+}
+function reasonFor(i){
+  const d = daysSince(i.lastTouched || i.born);
+  const parts = [];
+  if (d != null) parts.push(`Untouched for ${d} day${d===1?"":"s"}.`);
+  if (i.starred) parts.push("You starred it.");
+  if (i.goalFit === "helps") parts.push("You marked it as helping your North Star.");
+  if (i.score) parts.push(`Scored ${i.score}/16 last time.`);
+  if (i.whyStopped) parts.push(`You stopped because: ${i.whyStopped}`);
+  else parts.push("You never wrote down why it stalled.");
+  return parts.join(" ");
+}
+function renderPicks(){
+  const pool = state.ideas.filter(i => !["killed","testing","pursuing","shipped","archived","completed"].includes(i.status));
+  const picks = pool.sort((a,b)=>resurfaceScore(b)-resurfaceScore(a)).slice(0,3);
+  $("picks").innerHTML = picks.length ? picks.map(i=>`
+    <div class="pick">
+      <div class="row" style="justify-content:space-between"><h3>${esc(title(i))}</h3><span class="chip s-${i.status}">${STATUS_LABEL[i.status]||i.status}</span></div>
+      ${(i.summary||i.oneLiner)?`<div>${esc(i.summary||i.oneLiner)}</div>`:""}
+      <div class="why">${esc(reasonFor(i))}</div>
+      <div class="row"><button type="button" data-act="test" data-id="${esc(i.id)}">Start testing</button><button type="button" data-act="archive" data-id="${esc(i.id)}">Archive</button></div>
+    </div>`).join("") : `<div class="empty">Nothing to resurface yet. Capture a spark below, or paste ideas from a chat.</div>`;
+}
+$("picks").onclick = async e => {
+  const b = e.target.closest("button[data-act]"); if(!b) return;
+  const id = b.dataset.id;
+  if (b.dataset.act === "test"){
+    const busy = state.ideas.find(i=>i.status==="testing" && i.id!==id);
+    if (busy && !b.dataset.confirm){ b.dataset.confirm="1"; b.textContent=`Park "${busy.name}" and switch?`; return; }
+    if (busy) await patch(busy.id,{status:"parked", whyStopped: busy.whyStopped || "Parked to test another idea"});
+    await patch(id,{status:"testing", checkIn: new Date(Date.now()+14*DAY).toISOString().slice(0,10)});
+    toast("Testing. Check-in set for 14 days out.");
+  } else {
+    await archive(id);
+  }
+};
+
+/* ---------- Ask Claude ---------- */
+let sample = null, askCtl = null;
+function vaultText(){
+  const g = state.goal;
+  const lines = [];
+  lines.push("# Idea Vault export " + today().slice(0,10));
+  lines.push("## North Star");
+  lines.push(g ? `${g.title}${g.deadline?` (deadline ${g.deadline})`:""}\nWhy: ${g.why||"-"}\nWeekly target: ${g.weekly||"-"}\nNext action: ${g.next||"-"}` : "Not set");
+  lines.push("## Ideas");
+  lines.push("| id | name | status | starred | goal fit | score/16 | days quiet | why stopped | outcome | one line | links |");
+  lines.push("|---|---|---|---|---|---|---|---|---|---|---|");
+  for (const i of state.ideas){
+    const links = [...(i.location||i.assets||[])].map(a=>a.url).join(" ");
+    const cell = v => String(v||"").replace(/\|/g,"/").replace(/\n/g," ");
+    lines.push(`| ${i.id} | ${cell(title(i))} (${i.name}) | ${i.status} | ${i.starred?"yes: "+cell(i.starWhy):""} | ${i.goalFit||"?"} | ${i.score??"-"} | ${daysSince(i.lastTouched||i.born)??"-"} | ${cell(i.whyStopped)} | ${cell(i.outcome)} | ${cell(i.summary||i.oneLiner)} | ${links} |`);
+  }
+  return lines.join("\n");
+}
+$("ask-btn").onclick = async () => {
+  askCtl = new AbortController();
+  $("ask-btn").disabled = true; $("ask-stop").hidden = false; $("ask-out").textContent = "Thinking...";
+  const prompt = `You are a supportive but blunt focus coach for someone with ADHD who starts many ideas and finishes few. Their North Star goal outranks every side idea.
+
+Using the vault below, reply in plain text under 180 words with exactly these parts:
+1. North Star action: one concrete thing to do toward the North Star in the next 48 hours.
+2. One idea to touch: name at most ONE idea (by name) worth 2 hours this week, and say how it serves the North Star (e.g. as a portfolio piece or job lead). If none qualifies, say "None. Protect the North Star."
+3. Let go: up to 3 ideas to mark killed or parked, with one short reason each.
+4. Pattern: one sentence on what the archive says about how they work.
+
+${vaultText().slice(0,60000)}`;
+  try {
+    await sample(prompt, { signal: askCtl.signal, onText: ({text}) => { $("ask-out").textContent = text; } });
+  } catch (e) {
+    $("ask-out").textContent = e.text ?? "";
+    if (e.code === "not_granted" || e.code === "sampling_disabled") { $("ask").hidden = true; }
+    else if (e.code === "rate_limited") toast("Too many requests. Try again in a bit.");
+    else if (e.code !== "cancelled") toast("Claude couldn't answer that time. Try again.");
+  } finally { $("ask-btn").disabled = false; $("ask-stop").hidden = true; }
+};
+$("ask-stop").onclick = () => askCtl?.abort();
+
+/* ---------- Capture ---------- */
+$("cap-form").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("c-name").value.trim(); if(!name) return;
+  const id = slug(name) + "-" + Date.now().toString(36).slice(-4);
+  const doc = { name, oneLiner:$("c-line").value.trim(), status:"spark", born: today(), lastTouched: today(), goalFit:"neutral", source:"vault page" };
+  try { await db.doc("ideas/"+id).set(doc); $("cap-form").reset(); toast("Captured. It's safe in the vault."); }
+  catch { toast("Couldn't save. You may only have view access."); }
+};
+function renderNudge(){
+  const testing = state.ideas.filter(i=>i.status==="testing");
+  const recent = state.ideas.filter(i=>i.status==="spark" && (daysSince(i.born)??99) <= 7).length;
+  const msgs = [];
+  if (testing.length) msgs.push(`You're testing "${testing[0].name}". New sparks are welcome, they just wait in the vault until that test reports back.`);
+  if (recent >= 3) msgs.push(`${recent} new sparks this week. Capture freely, but nothing new gets built until one gets tested.`);
+  $("nudge").textContent = msgs.join(" "); $("nudge").hidden = !msgs.length;
+}
+
+/* ---------- Stats ---------- */
+function renderStats(){
+  const within = i => (daysSince(i.born) ?? 999) <= 30;
+  const started = state.ideas.filter(within).length;
+  const tested = state.ideas.filter(i => ["testing","pursuing"].includes(i.status)).length;
+  const killed = state.ideas.filter(i => i.status==="killed").length;
+  const unreviewed = state.ideas.filter(i => i.status==="unreviewed").length;
+  const shipped = state.ideas.filter(i => i.status==="shipped").length;
+  const starred = state.ideas.filter(i => i.starred).length;
+  const archived = state.ideas.filter(i => i.status==="archived").length;
+  const st = [["New ideas",started],["Being tested",tested],["Shipped",shipped],["Completed",state.ideas.filter(i=>i.status==="completed").length],["Starred",starred],["Never reviewed",unreviewed],["Archived",archived],["Killed",killed]];
+  $("stats").innerHTML = st.map(([k,v])=>`<div class="stat"><b>${v}</b><span class="label">${k}</span></div>`).join("");
+}
+
+/* ---------- Archive ---------- */
+function renderFilters(){
+  const counts = Object.fromEntries(STATUSES.map(s=>[s,0])); state.ideas.forEach(i=>counts[i.status]=(counts[i.status]||0)+1);
+  const active = state.ideas.filter(i=>!["archived","completed"].includes(i.status)).length;
+  const opts = [["all","Active",active],["starred","★ Starred",state.ideas.filter(i=>i.starred).length], ...STATUSES.map(s=>[s,STATUS_LABEL[s],counts[s]])];
+  $("filters").innerHTML = opts.map(([k,l,n])=>`<button type="button" data-f="${k}" aria-pressed="${state.filter===k}">${l} ${n}</button>`).join("");
+}
+$("filters").onclick = e => { const b=e.target.closest("button[data-f]"); if(!b) return; state.filter=b.dataset.f; renderFilters(); renderList(); };
+$("search").oninput = e => { state.q = e.target.value.toLowerCase(); renderList(); };
+
+const title = i => i.displayName || i.name;
+function whereHtml(i){
+  const locs = (i.location && i.location.length) ? i.location : (i.assets||[]);
+  if (!locs.length) return "";
+  return `<div class="where"><span class="label">Lives in</span>${locs.map(l=>`<a class="loc" href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.type||"link")}</b>${esc(l.label||"open")}</a>`).join("")}</div>`;
+}
+function maybeHtml(i, dis){
+  const m = i.maybeLinked||[]; if(!m.length) return "";
+  return `<div class="maybe"><span class="label">Unsure, might belong here</span>${m.map((l,idx)=>`<div class="maybe-row"><div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a> <span class="muted">(${esc(l.type)}) ${esc(l.reason||"")}</span></div><div class="actions"><button type="button" data-link-yes="${esc(i.id)}|${idx}" ${dis}>Yes, link it</button><button type="button" data-link-no="${esc(i.id)}|${idx}" ${dis}>Not this</button></div></div>`).join("")}</div>`;
+}
+function renderList(){
+  const open = new Set([...document.querySelectorAll(".item details[open]")].map(d=>d.dataset.id));
+  const openStar = new Set([...document.querySelectorAll(".starbox:not([hidden])")].map(d=>d.dataset.id));
+  const openDone = new Set([...document.querySelectorAll(".donebox:not([hidden])")].map(d=>d.dataset.id));
+  const drafts = Object.fromEntries([...document.querySelectorAll("[data-keep]")].map(el=>[el.dataset.keep, el.value]));
+  let items = state.ideas.slice();
+  if (state.filter === "all") items = items.filter(i=>!["archived","completed"].includes(i.status));
+  else if (state.filter === "starred") items = items.filter(i=>i.starred);
+  else items = items.filter(i=>i.status===state.filter);
+  if (state.q) items = items.filter(i => (i.name+" "+(i.displayName||"")+" "+(i.summary||"")+" "+(i.oneLiner||"")+" "+(i.notes||"")+" "+(i.outcome||"")).toLowerCase().includes(state.q));
+  items.sort((a,b)=> (b.lastTouched||b.born||"").localeCompare(a.lastTouched||a.born||""));
+  if (!items.length){ $("list").innerHTML = `<div class="empty">${state.ideas.length ? "No ideas match this filter." : "The vault is empty. Capture your first spark above."}</div>`; return; }
+  const dis = state.canWrite ? "" : "disabled";
+  $("list").innerHTML = items.map(i=>{
+    const quiet = daysSince(i.lastTouched||i.born);
+    const links = (i.assets||[]).map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label||a.type||"link")}</a>`).join(" · ");
+    return `<div class="item">
+      <div class="item-top"><div style="min-width:0"><h3>${i.starred?"★ ":""}${esc(title(i))}</h3>${i.displayName && i.displayName!==i.name?`<div class="repo-name">${esc(i.name)}</div>`:""}</div><div class="row"><span class="quiet ${quiet>=30?"old":""}" title="Days since you last touched it">${quiet!=null?`${quiet}d quiet`:"no date"}</span><span class="chip s-${esc(i.status)}">${STATUS_LABEL[i.status]||esc(i.status)}</span></div></div>
+      ${i.summary?`<div class="summary">${esc(i.summary)}</div>`:(i.oneLiner?`<div>${esc(i.oneLiner)}</div>`:"")}
+      ${whereHtml(i)}
+      ${maybeHtml(i, dis)}
+      <div class="facts">
+        ${i.goalFit?`<span class="fit-${esc(i.goalFit)}">${FITS[i.goalFit]||esc(i.goalFit)}</span>`:""}
+        ${i.score!=null && i.score!==""?`<span>score ${esc(i.score)}/16</span>`:""}
+        ${i.checkIn?`<span>check-in ${esc(i.checkIn)}</span>`:""}
+        ${links?`<span>${links}</span>`:""}
+      </div>
+      ${i.whyStopped?`<div class="muted" style="font-size:.9rem">Stopped because: ${esc(i.whyStopped)}</div>`:""}
+      ${i.outcome?`<div style="font-size:.9rem"><strong>What happened:</strong> ${esc(i.outcome)}</div>`:""}
+      ${i.starred && i.starWhy?`<div style="font-size:.9rem"><strong>Why it's starred:</strong> ${esc(i.starWhy)}</div>`:""}
+      ${i.starred && i.starCritique?`<div class="critique">${esc(i.starCritique)}</div>`:""}
+      <div class="actions">
+        <button type="button" class="star-btn" data-star="${esc(i.id)}" aria-pressed="${!!i.starred}" ${dis}>${i.starred?"★ Starred":"☆ Star"}</button>
+        ${i.status==="completed"
+          ? `<button type="button" data-reopen="${esc(i.id)}" ${dis}>Reopen</button>`
+          : `<button type="button" data-done="${esc(i.id)}" ${dis}>✓ I'm satisfied</button>`}
+        ${i.status==="archived"
+          ? `<button type="button" data-restore="${esc(i.id)}" ${dis}>Restore</button>`
+          : i.status==="completed" ? "" : `<button type="button" data-archive="${esc(i.id)}" ${dis}>Archive</button>`}
+        <button type="button" data-touch="${esc(i.id)}" ${dis}>Worked on it today</button>
+      </div>
+      <div class="donebox" data-id="${esc(i.id)}" ${openDone.has(i.id)?"":"hidden"}>
+        <label for="proud-${esc(i.id)}"><strong>Closing this one.</strong> What did you get out of it? A skill, a result, something you made. Optional, but future you will like reading it.</label>
+        <textarea id="proud-${esc(i.id)}" data-keep="proud-${esc(i.id)}">${esc(i.proudOf)}</textarea>
+        <div class="row"><button class="primary" type="button" data-done-save="${esc(i.id)}">Mark as done</button><button type="button" data-done-cancel="${esc(i.id)}">Cancel</button></div>
+      </div>
+      <div class="starbox" data-id="${esc(i.id)}" ${openStar.has(i.id)?"":"hidden"}>
+        <label for="why-${esc(i.id)}"><strong>Why does this one deserve a star?</strong> What makes it different from the other ${state.ideas.length - 1} ideas, and what would you do first if you had the time?</label>
+        <textarea id="why-${esc(i.id)}" data-keep="why-${esc(i.id)}">${esc(i.starWhy)}</textarea>
+        <div class="row"><button class="primary" type="button" data-star-save="${esc(i.id)}">Star it and get feedback</button><button type="button" data-star-cancel="${esc(i.id)}">Cancel</button></div>
+      </div>
+      <details data-id="${esc(i.id)}" ${open.has(i.id)?"open":""}><summary>Edit</summary>
+        <form class="edit" data-id="${esc(i.id)}">
+          <label>Status<select name="status" ${dis}>${STATUSES.map(s=>`<option value="${s}" ${s===i.status?"selected":""}>${STATUS_LABEL[s]}</option>`).join("")}</select></label>
+          <label>Fit with North Star<select name="goalFit" ${dis}>${Object.entries(FITS).map(([k,l])=>`<option value="${k}" ${k===i.goalFit?"selected":""}>${l}</option>`).join("")}</select></label>
+          <label class="wide">One line<input name="oneLiner" value="${esc(i.oneLiner)}" ${dis}></label>
+          <label class="wide">Why it stalled<input name="whyStopped" value="${esc(i.whyStopped)}" placeholder="Be honest. Future you will read this." ${dis}></label>
+          <label class="wide">Next step<input name="nextStep" value="${esc(i.nextStep)}" ${dis}></label>
+          <label class="wide">What happened / what it became<input name="outcome" value="${esc(i.outcome)}" placeholder="Used by 40 people, became X, taught me Y" ${dis}></label>
+          <label class="wide">Notes<textarea name="notes" ${dis}>${esc(i.notes)}</textarea></label>
+          <div class="row wide"><button class="primary" type="submit" ${dis}>Save</button></div>
+        </form>
+      </details>
+    </div>`;
+  }).join("");
+  for (const [k,v] of Object.entries(drafts)) { const el = document.querySelector(`[data-keep="${CSS.escape(k)}"]`); if (el) el.value = v; }
+}
+$("list").addEventListener("submit", async e => {
+  e.preventDefault(); const f = e.target; const id = f.dataset.id;
+  const data = Object.fromEntries(new FormData(f).entries());
+  await patch(id, data); toast("Saved");
+});
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const d = b.dataset;
+  if (d.touch){ await patch(d.touch, { lastTouched: today() }); toast("Logged. The quiet timer is reset."); }
+  else if (d.archive){ await archive(d.archive); }
+  else if (d.restore){ const i = byId(d.restore); await patch(d.restore, { status: i?.statusBeforeArchive || "parked" }); toast("Restored"); }
+  else if (d.star){
+    const i = byId(d.star);
+    if (i?.starred){ await patch(d.star, { starred:false }); toast("Star removed. Your reason is kept."); return; }
+    const box = document.querySelector(`.starbox[data-id="${CSS.escape(d.star)}"]`); box.hidden = false; box.querySelector("textarea").focus();
+  }
+  else if (d.starCancel){ document.querySelector(`.starbox[data-id="${CSS.escape(d.starCancel)}"]`).hidden = true; }
+  else if (d.starSave){ await starIdea(d.starSave, b); }
+  else if (d.done){ const box = document.querySelector(`.donebox[data-id="${CSS.escape(d.done)}"]`); box.hidden = false; box.querySelector("textarea").focus(); }
+  else if (d.doneCancel){ document.querySelector(`.donebox[data-id="${CSS.escape(d.doneCancel)}"]`).hidden = true; }
+  else if (d.doneSave){
+    const i = byId(d.doneSave); const box = document.querySelector(`.donebox[data-id="${CSS.escape(d.doneSave)}"]`);
+    await patch(d.doneSave, { status:"completed", statusBeforeComplete: i?.status || "spark", completedAt: today(), proudOf: box.querySelector("textarea").value.trim(), lastTouched: today() });
+    box.hidden = true; toast("Done and kept. It's in How far you've come.");
+  }
+  else if (d.reopen){ const i = byId(d.reopen); await patch(d.reopen, { status: i?.statusBeforeComplete || "parked" }); toast("Reopened"); }
+  else if (d.linkYes){ const [id,idx]=d.linkYes.split("|"); await moveLink(id, idx, true); }
+  else if (d.linkNo){ const [id,idx]=d.linkNo.split("|"); await moveLink(id, idx, false); }
+});
+const byId = id => state.ideas.find(i=>i.id===id);
+async function moveLink(id, idx, keep){
+  const i = byId(id); if(!i) return;
+  const maybe = (i.maybeLinked||[]).slice(); const [l] = maybe.splice(Number(idx),1); if(!l) return;
+  const data = { maybeLinked: maybe };
+  if (keep) data.location = [...(i.location||[]), { type:l.type, label:l.label, url:l.url }];
+  await patch(id, data); toast(keep ? "Linked to this project" : "Removed from the unsure list");
+}
+async function archive(id){
+  const i = byId(id);
+  await patch(id, { status:"archived", statusBeforeArchive: i?.status || "parked", archivedAt: today() });
+  toast("Archived. Nothing deleted. Find it under the Archived filter.");
+}
+async function starIdea(id, btn){
+  const i = byId(id); const box = document.querySelector(`.starbox[data-id="${CSS.escape(id)}"]`);
+  const why = box.querySelector("textarea").value.trim();
+  if (why.length < 15){ toast("Give it a real reason, at least a sentence."); return; }
+  btn.disabled = true;
+  await patch(id, { starred:true, starWhy: why, starredAt: today(), starCritique: sample ? "Claude is reading your reason..." : "" });
+  box.hidden = true;
+  if (!sample){ toast("Starred. Paste the vault into a chat for feedback on your reason."); return; }
+  const g = state.goal;
+  const prompt = `Someone with ADHD who starts many ideas and finishes few has just starred an idea as a favourite they ran out of time for. Be supportive of the person and honest about the reason. Their main life goal right now (North Star) is: ${g?.title || "not set"}${g?.deadline ? " by " + g.deadline : ""}.
+
+Idea: ${i.name}
+What it is: ${i.oneLiner || "(no description)"}
+Status: ${i.status}. Days since last touched: ${daysSince(i.lastTouched || i.born) ?? "unknown"}.
+Why it stalled before: ${i.whyStopped || "(never recorded)"}
+Their reason for starring it: "${why}"
+
+Critique the reason in plain text, under 120 words, in exactly this shape:
+Strong: what in the reason is genuinely solid.
+Weak: what sounds like novelty, guilt or hyperfixation rather than evidence.
+Answer this: the one question they must answer before touching it again.
+Verdict: one of "Keep the star", "Keep the star if <condition>", or "Archive it", plus how it relates to the North Star.`;
+  try {
+    const { text } = await sample(prompt, { cache: false });
+    await patch(id, { starCritique: text.trim() });
+    toast("Starred, with feedback.");
+  } catch (e) {
+    await patch(id, { starCritique: "" });
+    if (e.code === "not_granted" || e.code === "sampling_disabled") toast("Starred. Claude feedback is turned off for this page.");
+    else toast("Starred. Feedback didn't come through. Unstar and star again to retry.");
+  }
+}
+
+async function patch(id, data){
+  try { await db.doc("ideas/"+id).update(data); }
+  catch { toast("Couldn't save. You may only have view access."); }
+}
+
+/* ---------- Bridge ---------- */
+$("copy").onclick = async () => {
+  const txt = vaultText();
+  try { await navigator.clipboard.writeText(txt); toast("Copied. Paste it into a Claude chat."); }
+  catch { $("import").value = txt; $("import").select(); toast("Select-all is ready. Copy it from the box."); }
+};
+$("import-btn").onclick = async () => {
+  const raw = $("import").value.trim(); if(!raw) return;
+  let obj;
+  try { const m = raw.match(/\{[\s\S]*\}/); obj = JSON.parse(m ? m[0] : raw); }
+  catch { $("import-msg").textContent = "That isn't valid JSON. Paste only the idea-vault block."; return; }
+  let n = 0;
+  try {
+    if (obj.goal && typeof obj.goal === "object") { const cur = (await db.doc("goals/north-star").get()).data() || {}; await db.doc("goals/north-star").set({...cur, ...obj.goal, updatedAt: today()}); }
+    for (const raw of (Array.isArray(obj.ideas) ? obj.ideas : [])) {
+      if (!raw || !raw.name) continue;
+      const id = raw.id ? slug(raw.id) : slug(raw.name);
+      const ref = db.doc("ideas/"+id);
+      const cur = (await ref.get()).data() || { born: today(), status: "spark", goalFit: "neutral" };
+      const next = { ...cur, ...raw, lastTouched: raw.lastTouched || today() };
+      delete next.id;
+      if (!STATUSES.includes(next.status)) next.status = "spark";
+      await ref.set(next); n++;
+    }
+    $("import-msg").textContent = `Saved ${n} idea${n===1?"":"s"}${obj.goal?" and the North Star":""}.`;
+    $("import").value = "";
+  } catch { $("import-msg").textContent = "Couldn't save. You may only have view access."; }
+};
+
+/* ---------- Boot ---------- */
+function renderJourney(){
+  const wins = state.ideas.filter(i => i.status==="completed" || i.status==="shipped")
+    .map(i => ({ i, when: i.completedAt || i.lastTouched || i.born || "" }))
+    .sort((a,b)=> b.when.localeCompare(a.when));
+  $("j-count").textContent = wins.length ? `${wins.length} closed with something to show` : "";
+  $("journey").innerHTML = wins.length ? wins.map(({i,when})=>`
+    <div class="j-item ${i.status}">
+      <span class="j-date">${when ? new Date(when).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}) : ""} · ${STATUS_LABEL[i.status]}</span>
+      <strong>${esc(title(i))}</strong>
+      ${i.summary||i.oneLiner?`<span class="muted" style="font-size:.9rem">${esc(i.summary||i.oneLiner)}</span>`:""}
+      ${i.proudOf?`<div class="j-proud">${esc(i.proudOf)}</div>`:""}
+      ${i.outcome?`<div class="j-proud">${esc(i.outcome)}</div>`:""}
+    </div>`).join("") : `<div class="empty" style="margin-left:12px">Nothing here yet. When you finish something you're happy with, press "I'm satisfied" on it and it lands here.</div>`;
+}
+function renderAll(){ renderJourney(); renderGoal(); renderPicks(); renderNudge(); renderStats(); renderFilters(); renderList(); }
+renderAll();
+(async () => {
+  db = await claude.use("db");
+  if (!db) { $("picks").innerHTML = `<div class="empty">The vault couldn't connect. Reload to try again.</div>`; $("list").innerHTML=""; return; }
+  const user = await claude.use("user");
+  const cw = user ? await user.can("data.write") : null;
+  state.canWrite = cw !== false;
+  if (!state.canWrite) { $("cap-form").hidden = true; $("star-edit").hidden = true; $("import-btn").disabled = true; }
+  db.doc("goals/north-star").onSnapshot(s => { state.goal = s.exists ? s.data() : null; renderGoal(); }, () => {});
+  db.collection("ideas").onSnapshot(s => {
+    state.ideas = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderPicks(); renderNudge(); renderStats(); renderFilters(); renderList(); renderJourney();
+  }, () => { $("list").innerHTML = `<div class="empty">The vault couldn't load. Reload the page to try again.</div>`; });
+  sample = await claude.use("sample");
+  $("ask").hidden = !sample;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "idea-vault-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 execute idea-vault --local --file=schema.sql && wrangler pages dev public",
+    "db:init": "wrangler d1 execute idea-vault --remote --file=schema.sql",
+    "db:seed": "node scripts/make-seed.mjs && wrangler d1 execute idea-vault --remote --file=seed/seed.sql",
+    "deploy": "wrangler pages deploy public --project-name idea-vault",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check functions/_middleware.js && node --check functions/api/ask.js && node --check functions/api/me.js && node --check 'functions/api/docs/[[path]].js'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  }
+}

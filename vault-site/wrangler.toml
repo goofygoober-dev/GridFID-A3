@@ -1,0 +1,15 @@
+name = "idea-vault"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "idea-vault"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+
+# Non-secret settings. Set the rest as secrets (see README):
+#   ALLOWED_EMAILS   your Google address(es), comma separated
+#   ANTHROPIC_API_KEY  optional, turns on "Ask Claude" and star feedback
+[vars]
+ACCESS_TEAM_DOMAIN = "REPLACE.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD_TAG"
